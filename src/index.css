@@ -1,0 +1,76 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f3f4ee;
+  --surface: #fafaf6;
+  --surface-2: #ebeee4;
+  --fg: #1d2820;
+  --muted: #5b695e;
+  --line: #d8ded0;
+  --accent: #4a6b53;
+  --accent-strong: #365040;
+  --accent-soft: #dfe8d9;
+  --on-accent: #fbfcf8;
+  --danger: #a4412f;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #111512;
+  --surface: #181e19;
+  --surface-2: #202821;
+  --fg: #e5eae1;
+  --muted: #98a79b;
+  --line: #2a352c;
+  --accent: #9cc2a4;
+  --accent-strong: #b7d6bd;
+  --accent-soft: #243027;
+  --on-accent: #101510;
+  --danger: #e0856f;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --font-sans: 'Pretendard Variable', Pretendard, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  @apply bg-bg font-sans text-fg antialiased;
+  min-height: 100vh;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
